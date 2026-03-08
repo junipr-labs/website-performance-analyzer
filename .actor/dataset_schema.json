@@ -1,0 +1,103 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "title": "URL",
+        "description": "The URL that was analyzed"
+      },
+      "label": {
+        "type": ["string", "null"],
+        "title": "Label",
+        "description": "User-provided label for the URL"
+      },
+      "device": {
+        "type": "string",
+        "title": "Device",
+        "description": "Device mode used for the analysis (mobile or desktop)"
+      },
+      "coreWebVitals": {
+        "type": "object",
+        "title": "Core Web Vitals",
+        "description": "LCP, FCP, CLS, TTFB, TBT, and Speed Index with good/needs-improvement/poor ratings from Lighthouse"
+      },
+      "pageStats": {
+        "type": "object",
+        "title": "Page Stats",
+        "description": "Resource counts, transfer sizes, and render-blocking resource count from Lighthouse"
+      },
+      "seo": {
+        "type": "object",
+        "title": "SEO",
+        "description": "Title, meta description, viewport meta, canonical, and H1 checks"
+      },
+      "accessibility": {
+        "type": "object",
+        "title": "Accessibility",
+        "description": "Missing alt text, empty links, unlabeled inputs, contrast issues from Lighthouse"
+      },
+      "scores": {
+        "type": "object",
+        "title": "Scores",
+        "description": "Lighthouse scores (0-100) for Performance, SEO, Accessibility, Best Practices, and PWA",
+        "properties": {
+          "performance": { "type": "integer", "description": "Lighthouse Performance score (0-100)" },
+          "seo": { "type": "integer", "description": "Lighthouse SEO score (0-100)" },
+          "accessibility": { "type": "integer", "description": "Lighthouse Accessibility score (0-100)" },
+          "bestPractices": { "type": "integer", "description": "Lighthouse Best Practices score (0-100)" },
+          "pwa": { "type": "integer", "description": "Lighthouse PWA score (0-100)" }
+        }
+      },
+      "auditDetails": {
+        "type": "object",
+        "title": "Audit Details",
+        "description": "Key failed/warning audits per Lighthouse category with scores and descriptions",
+        "properties": {
+          "performance": { "type": "array", "description": "Failed performance audits" },
+          "seo": { "type": "array", "description": "Failed SEO audits" },
+          "accessibility": { "type": "array", "description": "Failed accessibility audits" },
+          "bestPractices": { "type": "array", "description": "Failed best practices audits" },
+          "pwa": { "type": "array", "description": "Failed PWA audits" }
+        }
+      },
+      "recommendations": {
+        "type": "array",
+        "title": "Recommendations",
+        "description": "Prioritized list of actionable fixes sorted by priority (high, medium, low) across all categories"
+      },
+      "analyzedAt": {
+        "type": "string",
+        "title": "Analyzed At",
+        "description": "ISO 8601 timestamp when the analysis was performed"
+      },
+      "errors": {
+        "type": "array",
+        "title": "Errors",
+        "description": "Any errors encountered during analysis"
+      }
+    },
+    "required": ["url", "analyzedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Performance Results",
+      "description": "Per-URL Lighthouse scores and top recommendations",
+      "transformation": {
+        "fields": ["url", "label", "device", "scores", "analyzedAt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "label": { "label": "Label", "format": "text" },
+          "device": { "label": "Device", "format": "text" },
+          "scores": { "label": "Scores", "format": "text" },
+          "analyzedAt": { "label": "Analyzed", "format": "text" }
+        }
+      }
+    }
+  }
+}

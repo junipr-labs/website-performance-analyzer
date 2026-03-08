@@ -1,0 +1,26 @@
+{
+  "name": "@junipr/website-performance-analyzer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Audit URLs for Core Web Vitals, SEO, accessibility, and page weight with prioritized, human-readable recommendations.",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "crawlee": "^3.11.0",
+    "lighthouse": "^12.8.2",
+    "playwright": "^1.48.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  },
+  "author": "Jesse Eldridge <dev@junipr.io>",
+  "license": "MIT"
+}

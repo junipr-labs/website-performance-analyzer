@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "website-performance-analyzer",
+  "title": "Website Performance Analyzer",
+  "description": "Audit any URL for Core Web Vitals, SEO basics, accessibility, and page weight. Get prioritized, human-readable recommendations — not raw JSON dumps.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "environmentVariables": {},
+  "meta": {
+    "categories": ["SEO_TOOLS", "DEVELOPER_TOOLS"],
+    "defaultRunOptions": {
+      "build": "latest",
+      "memoryMbytes": 4096,
+      "timeoutSecs": 600
+    }
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

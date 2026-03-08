@@ -1,0 +1,48 @@
+{
+  "title": "Website Performance Analyzer Input",
+  "description": "Audit URLs with real Lighthouse scores for Performance, SEO, Accessibility, Best Practices, and PWA with prioritized recommendations.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "URLs to Analyze",
+      "type": "array",
+      "description": "URLs to audit. Each entry: { \"url\": \"https://...\", \"label\": \"optional-name\" }.",
+      "editor": "json",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "title": "URL", "description": "URL to analyze" },
+          "label": { "type": "string", "title": "Label", "description": "Optional label for reporting" }
+        }
+      },
+      "default": [{ "url": "https://crawlee.dev", "label": "crawlee" }]
+    },
+    "device": {
+      "title": "Device Mode",
+      "type": "string",
+      "description": "Lighthouse emulation mode. Mobile uses throttled 4x CPU slowdown and 3G-like network; Desktop uses unthrottled settings.",
+      "enum": ["mobile", "desktop"],
+      "default": "mobile",
+      "editor": "select"
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum number of URLs analyzed in parallel. Note: Lighthouse runs are resource-intensive, so keep this low.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 5,
+      "editor": "number"
+    },
+    "requestTimeout": {
+      "title": "Page Load Timeout (ms)",
+      "type": "integer",
+      "description": "Maximum time Lighthouse will wait for a page to load before collecting metrics.",
+      "default": 60000,
+      "minimum": 10000,
+      "maximum": 120000,
+      "editor": "number"
+    }
+  }
+}

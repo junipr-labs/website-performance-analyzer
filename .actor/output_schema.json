@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Website Performance Analyzer Output",
+  "description": "Lighthouse audit results: Performance, SEO, Accessibility, Best Practices, and PWA scores with Core Web Vitals, page stats, and prioritized recommendations.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Analysis Results",
+      "description": "Per-URL Lighthouse audit results including all 5 category scores, CWV ratings, and actionable recommendations.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
